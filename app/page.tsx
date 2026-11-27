@@ -50,6 +50,25 @@ export default function Home({ searchParams }: PageProps<"/">) {
         </span>
       </Link>
 
+      <Link
+        href="/compare"
+        className="group/compare flex items-center justify-between gap-6 rounded-xl border border-black/[.08] p-5 transition-colors hover:bg-black/[.03] focus-visible:bg-black/[.03] focus-visible:outline-none dark:border-white/[.145] dark:hover:bg-white/[.05] dark:focus-visible:bg-white/[.05]"
+      >
+        <span className="flex flex-col gap-1">
+          <span className="font-medium">Compare movies</span>
+          <span className="text-sm text-zinc-600 dark:text-zinc-400">
+            Put groups side by side, like 1980s vs 1990s Drama, or the genre
+            mix of a decade.
+          </span>
+        </span>
+        <span
+          aria-hidden
+          className="shrink-0 text-zinc-500 transition-transform group-hover/compare:translate-x-0.5"
+        >
+          →
+        </span>
+      </Link>
+
       <section className="grid gap-4 sm:grid-cols-2">
         <ErrorBoundary title="Couldn't reach Neo4j">
           <Suspense fallback={<StatCardSkeleton label="Movies in the database" />}>
